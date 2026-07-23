@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        perl:
+          - "5.26"
+          - "5.36"
+          - "5.44"
+
+    name: Perl ${{ matrix.perl }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl }}
+      - name: Install dependencies
+        run: cpanm --quiet --notest --installdeps .
+      - name: Run tests
+        run: |
+          perl Makefile.PL
+          make test
+      - name: Test distribution
+        if: matrix.perl == '5.44'
+        run: make disttest

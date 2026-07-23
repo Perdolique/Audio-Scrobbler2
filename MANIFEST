@@ -1,8 +1,9 @@
-MANIFEST
-README
-LICENSE
-Todo
 Changes
+LICENSE
+MANIFEST
 Makefile.PL
+README.md
 lib/Audio/Scrobbler2.pm
 t/001_load.t
+t/010_api.t
+t/020_errors.t
